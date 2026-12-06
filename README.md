@@ -6,7 +6,7 @@ The application includes a public portfolio website and a private admin dashboar
 
 ## 🚀 Live Demo
 
-Coming soon.
+https://atlasfitnessclub.byethost3.com/
 
 ## 📸 Preview
 
