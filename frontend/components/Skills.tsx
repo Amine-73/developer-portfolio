@@ -1,11 +1,20 @@
 const skillGroups = [
   {
     title: "Frontend",
-    skills: ["JavaScript", "React", "Next.js", "Tailwind CSS"],
+    skills: [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Bootstrap",
+      "jQuery",
+    ],
   },
   {
     title: "Backend",
-    skills: ["Node.js", "PHP", "REST APIs"],
+    skills: ["Node.js", "Express.js", "PHP", "REST APIs", "JWT"],
   },
   {
     title: "Database",
@@ -13,7 +22,15 @@ const skillGroups = [
   },
   {
     title: "Cloud / DevOps",
-    skills: ["AWS", "Docker", "Git", "GitHub","linux"],
+    skills: ["AWS", "Docker", "Vercel", "Render", "Linux"],
+  },
+  {
+    title: "CMS",
+    skills: ["WordPress", "Elementor"],
+  },
+  {
+    title: "Tools",
+    skills: ["Git", "GitHub", "Postman", "Figma"],
   },
 ];
 
@@ -27,7 +44,7 @@ export default function Skills() {
           Tech Stack
         </h2>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillGroups.map((group) => (
             <div
               key={group.title}

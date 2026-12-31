@@ -13,6 +13,13 @@ const experiences = [
     description:
       "Built and improved user interfaces with HTML, CSS and JavaScript, fixed UX issues and integrated REST APIs.",
   },
+  {
+    role: "Front-End Developer Intern",
+    company: "Regional Office for Agricultural Development",
+    period: "May 2022 - June 2022",
+    description:
+      "Built interfaces for internal applications and fixed bugs with the technical team.",
+  },
 ];
 
 export default function Experience() {
