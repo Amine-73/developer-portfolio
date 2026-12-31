@@ -11,6 +11,7 @@ export default function Navbar() {
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
     { name: "Experience", href: "#experience" },
+    { name: "Education", href: "#education" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -21,12 +22,12 @@ export default function Navbar() {
           {"<Amine_73/>"}
         </a>
 
-        <div className="hidden md:flex items-center gap-6 text-sm text-gray-400">
+        <div className="hidden md:flex items-center gap-4 lg:gap-6 text-sm text-gray-400">
           {links.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="hover:text-white transition-colors"
+              className="hover:text-blue-400 transition-colors"
             >
               {link.name}
             </a>
@@ -50,7 +51,7 @@ export default function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="hover:text-white transition-colors"
+                className="hover:text-blue-400 transition-colors"
               >
                 {link.name}
               </a>

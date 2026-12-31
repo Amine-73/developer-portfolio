@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { projectImage } from "@/lib/projectImage";
 
 type ProjectPageProps = {
   params: Promise<{
@@ -105,7 +106,7 @@ export default async function ProjectPage({
         <div className="aspect-video">
           {project.image_url ? (
             <img
-              src={project.image_url}
+              src={projectImage(project.image_url)}
               alt={`${project.title} project preview`}
               className="
                 w-full
@@ -172,14 +173,14 @@ export default async function ProjectPage({
               target="_blank"
               rel="noopener noreferrer"
               className="
-                bg-white
-                text-black
+                bg-blue-600
+                text-white
                 rounded-md
                 px-5 py-3
                 text-sm
                 font-medium
                 text-center
-                hover:bg-gray-200
+                hover:bg-blue-500
                 transition
               "
             >

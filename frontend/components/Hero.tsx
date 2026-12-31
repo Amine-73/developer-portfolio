@@ -26,7 +26,7 @@ export default function Hero() {
           <div className="flex flex-wrap gap-4 mb-8">
             <a
               href="#projects"
-              className="bg-white text-black px-6 py-3 rounded-md font-medium hover:bg-gray-200 transition"
+              className="bg-blue-600 text-white px-6 py-3 rounded-md font-medium hover:bg-blue-500 transition"
             >
               View Projects
             </a>
@@ -40,11 +40,11 @@ export default function Hero() {
           </div>
 
           <div className="flex gap-5 text-sm text-gray-400">
-            <a href="https://github.com/Amine-73" className="hover:text-white transition">
+            <a href="https://github.com/Amine-73" className="hover:text-blue-400 transition">
               GitHub
             </a>
 
-            <a href="https://linkedin.com/in/amine-channa" className="hover:text-white transition">
+            <a href="https://linkedin.com/in/amine-channa" className="hover:text-blue-400 transition">
               LinkedIn
             </a>
           </div>
@@ -63,10 +63,10 @@ export default function Hero() {
   name: "Amine",
   role: "Full Stack Developer",
   skills: [
-    "Next.js",
-    "PHP",
-    "Docker",
-    "AWS"
+    "MongoDB",
+    "Express.js",
+    "React",
+    "Node.js"
   ],
   passion: "Building useful products"
 };`}

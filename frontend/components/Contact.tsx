@@ -60,7 +60,7 @@ export default function Contact() {
       <div className="max-w-6xl mx-auto">
 
         <p className="text-sm text-gray-500 mb-3">
-          05 — Contact
+          06 — Contact
         </p>
 
         <div className="grid md:grid-cols-2 gap-12 border border-white/10 rounded-2xl p-8 md:p-12 bg-white/[0.02]">
@@ -85,7 +85,7 @@ export default function Contact() {
 
                 <a
                   href="mailto:aminchana.business@gmail.com"
-                  className="text-gray-300 hover:text-white transition"
+                  className="text-gray-300 hover:text-blue-400 transition"
                 >
                   aminchana.business@gmail.com
                 </a>
@@ -100,9 +100,24 @@ export default function Contact() {
                   href="https://github.com/Amine-73"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-300 hover:text-white transition"
+                  className="text-gray-300 hover:text-blue-400 transition"
                 >
                   github.com/Amine-73
+                </a>
+              </div>
+
+              <div>
+                <p className="text-sm text-gray-500">
+                  LinkedIn
+                </p>
+
+                <a
+                  href="https://linkedin.com/in/amine-channa"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-blue-400 transition"
+                >
+                  linkedin.com/in/amine-channa
                 </a>
               </div>
             </div>
@@ -139,7 +154,7 @@ export default function Contact() {
                     text-white
                     placeholder:text-gray-600
                     outline-none
-                    focus:border-white/30
+                    focus:border-blue-500
                     transition
                   "
                 />
@@ -169,7 +184,7 @@ export default function Contact() {
                     text-white
                     placeholder:text-gray-600
                     outline-none
-                    focus:border-white/30
+                    focus:border-blue-500
                     transition
                   "
                 />
@@ -199,7 +214,7 @@ export default function Contact() {
                     text-white
                     placeholder:text-gray-600
                     outline-none
-                    focus:border-white/30
+                    focus:border-blue-500
                     transition
                     resize-none
                   "
@@ -213,11 +228,11 @@ export default function Contact() {
                 className="
                   w-full
                   rounded-md
-                  bg-white
-                  text-black
+                  bg-blue-600
+                  text-white
                   px-6 py-3
                   font-medium
-                  hover:bg-gray-200
+                  hover:bg-blue-500
                   disabled:opacity-50
                   disabled:cursor-not-allowed
                   transition

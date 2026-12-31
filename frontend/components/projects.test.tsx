@@ -70,11 +70,16 @@ describe("Projects section", () => {
     );
   });
 
-  it("throws when the API request fails", async () => {
+  it("shows a fallback when the API request fails", async () => {
     (global.fetch as jest.Mock).mockResolvedValueOnce({
       ok: false,
     });
 
-    await expect(Projects()).rejects.toThrow("Failed to fetch projects");
+    const consoleError = jest.spyOn(console, "error").mockImplementation(() => {});
+
+    render(await Projects());
+
+    expect(screen.getByText(/can't be loaded right now/i)).toBeInTheDocument();
+    consoleError.mockRestore();
   });
 });

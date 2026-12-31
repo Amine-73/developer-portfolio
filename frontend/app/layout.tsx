@@ -13,15 +13,32 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = "Amine Channa | Full-Stack Developer";
+const description =
+  "Full-Stack Developer specializing in React, Next.js, Node.js, PHP, and modern web technologies.";
+
 export const metadata: Metadata = {
-  title: "Amine Channa | Full-Stack Developer",
-  description: "Full-Stack Developer specializing in React, Next.js, Node.js, PHP, and modern web technologies.",
+  metadataBase: new URL("https://aminechanna.com"),
+  title,
+  description,
+  openGraph: {
+    title,
+    description,
+    siteName: "Amine Channa",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
   lang="en"
+  data-scroll-behavior="smooth"
   className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
 >
   <body className="min-h-full flex flex-col">

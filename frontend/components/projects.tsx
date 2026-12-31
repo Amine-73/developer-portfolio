@@ -1,3 +1,5 @@
+import { projectImage } from "@/lib/projectImage";
+
 type Project = {
   id: number;
   title: string;
@@ -15,6 +17,7 @@ async function getProjects(): Promise<Project[]> {
     `${process.env.INTERNAL_API_URL}/api/projects`,
     {
       cache: "no-store",
+      signal: AbortSignal.timeout(8000),
     }
   );
 
@@ -26,11 +29,15 @@ async function getProjects(): Promise<Project[]> {
 }
 
 export default async function Projects() {
-  const projects = await getProjects();
+  let featuredProjects: Project[] | null = null;
 
-  const featuredProjects = projects.filter(
-    (project) => project.featured
-  );
+  // Keep the rest of the page working when the API is unavailable.
+  try {
+    const projects = await getProjects();
+    featuredProjects = projects.filter((project) => project.featured);
+  } catch (error) {
+    console.error("Failed to load projects", error);
+  }
 
   return (
     <section
@@ -55,9 +62,24 @@ export default async function Projects() {
           </p>
         </div>
 
+        {featuredProjects === null && (
+          <p className="text-gray-400">
+            Projects can&apos;t be loaded right now. You can see my work on{" "}
+            <a
+              href="https://github.com/Amine-73"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-blue-400 hover:underline"
+            >
+              GitHub
+            </a>
+            .
+          </p>
+        )}
+
         {/* Projects grid */}
         <div className="grid md:grid-cols-2 gap-8">
-          {featuredProjects.map((project) => (
+          {featuredProjects?.map((project) => (
             <article
               key={project.id}
               className="
@@ -79,7 +101,7 @@ export default async function Projects() {
                 <div className="aspect-video bg-white/[0.03]">
                   {project.image_url ? (
                       <img
-                      src={project.image_url}
+                      src={projectImage(project.image_url)}
                       alt={`${project.title} project preview`}
                       className="
                         w-full
@@ -152,12 +174,12 @@ export default async function Projects() {
                     href={`/projects/${project.slug}`}
                     className="
                       rounded-md
-                      bg-white
-                      text-black
+                      bg-blue-600
+                      text-white
                       px-4 py-2.5
                       text-sm
                       font-medium
-                      hover:bg-gray-200
+                      hover:bg-blue-500
                       transition
                     "
                   >

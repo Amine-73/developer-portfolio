@@ -36,7 +36,7 @@ export default function Experience() {
           {experiences.map((experience) => (
             <div
               key={`${experience.company}-${experience.role}`}
-              className="border-l border-white/20 pl-6"
+              className="border-l border-blue-500/50 pl-6"
             >
               <p className="text-sm text-gray-500 mb-2">
                 {experience.period}
