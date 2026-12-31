@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { getProjectDetails } from "@/lib/projectDetails";
 import { projectImage } from "@/lib/projectImage";
 
 type ProjectPageProps = {
@@ -46,6 +47,7 @@ export default async function ProjectPage({
     notFound();
   }
 
+  const details = getProjectDetails(project.slug);
 
   return (
   <main className="min-h-screen px-6 py-20 md:px-8 md:py-24">
@@ -103,7 +105,7 @@ export default async function ProjectPage({
           bg-white/[0.02]
         "
       >
-        <div className="aspect-video">
+        <div className="aspect-[2/1]">
           {project.image_url ? (
             <img
               src={projectImage(project.image_url)}
@@ -112,6 +114,7 @@ export default async function ProjectPage({
                 w-full
                 h-full
                 object-cover
+                object-left-top
                 transition-transform
                 duration-500
                 group-hover:scale-105
@@ -141,9 +144,46 @@ export default async function ProjectPage({
             Overview
           </h2>
 
-          <p className="text-gray-400 leading-8 max-w-3xl">
-            {project.description}
-          </p>
+          <div className="space-y-4 text-gray-400 leading-8 max-w-3xl">
+            {(details?.overview ?? [project.description]).map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+
+          {details && (
+            <>
+              <h2 className="text-2xl font-semibold mt-12 mb-4">
+                Main features
+              </h2>
+
+              <ul className="list-disc pl-5 space-y-2 text-gray-400 leading-7 marker:text-blue-500 max-w-3xl">
+                {details.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+
+              <h2 className="text-2xl font-semibold mt-12 mb-6">
+                How it works
+              </h2>
+
+              <div className="space-y-6 max-w-3xl">
+                {details.highlights.map((highlight) => (
+                  <div
+                    key={highlight.title}
+                    className="border-l border-blue-500/50 pl-6"
+                  >
+                    <h3 className="font-semibold mb-1">
+                      {highlight.title}
+                    </h3>
+
+                    <p className="text-gray-400 leading-7">
+                      {highlight.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
         </div>
 
         {/* Links */}
@@ -190,6 +230,34 @@ export default async function ProjectPage({
         </div>
 
       </div>
+
+      {/* Screenshots */}
+      {details && details.gallery.length > 0 && (
+        <section className="mt-16">
+          <h2 className="text-2xl font-semibold mb-6">
+            Screenshots
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {details.gallery.map((image) => (
+              <a
+                key={image.src}
+                href={image.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block overflow-hidden rounded-xl border border-white/10 hover:border-blue-500/50 transition"
+              >
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  loading="lazy"
+                  className="w-full aspect-[2/1] object-cover object-left-top"
+                />
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
     </div>
   </main>

@@ -107,6 +107,7 @@ export default async function Projects() {
                         w-full
                         h-full
                         object-cover
+                        object-left-top
                         transition-transform
                         duration-500
                         group-hover:scale-105

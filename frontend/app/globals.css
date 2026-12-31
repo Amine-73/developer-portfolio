@@ -24,3 +24,9 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.space-background {
+  background:
+    radial-gradient(ellipse at 15% 10%, rgb(37 99 235 / 0.13), transparent 50%),
+    radial-gradient(ellipse at 85% 80%, rgb(109 40 217 / 0.11), transparent 50%);
+}
