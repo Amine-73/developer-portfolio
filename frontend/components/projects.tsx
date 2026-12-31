@@ -42,7 +42,7 @@ export default async function Projects() {
         {/* Section header */}
         <div className="mb-12">
           <p className="text-sm text-gray-500 mb-3">
-            Selected work
+            03 — Projects
           </p>
 
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">

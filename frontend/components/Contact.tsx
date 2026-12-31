@@ -84,10 +84,10 @@ export default function Contact() {
                 </p>
 
                 <a
-                  href="mailto:aminchana.besiness@gmail.com"
+                  href="mailto:aminchana.business@gmail.com"
                   className="text-gray-300 hover:text-white transition"
                 >
-                  aminchana.besiness@gmail.com
+                  aminchana.business@gmail.com
                 </a>
               </div>
 

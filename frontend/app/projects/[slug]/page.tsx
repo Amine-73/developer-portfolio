@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 type ProjectPageProps = {
@@ -50,12 +51,12 @@ export default async function ProjectPage({
     <div className="max-w-6xl mx-auto">
 
       {/* Back button */}
-      <a
+      <Link
         href="/#projects"
         className="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition"
       >
         ← Back to projects
-      </a>
+      </Link>
 
       {/* Project header */}
       <div className="mt-12 max-w-4xl">
